@@ -21,9 +21,15 @@ app.get("/rolldice",(req,res)=>{
 }) 
 
 app.get("/ig/:username",(req,res)=>{
-    const followers=["zohra","fathima","gori"]
-    let { username }= req.params;
-    res.render("instagram",{username,followers})
+    let {username}= req.params
+    const instadata=require("./data.json")
+    const data=instadata[username]
+    if(data){
+        res.render("instagram",{data})
+    }else{
+        res.render("error.ejs")
+    }
+    
 })
 
 
