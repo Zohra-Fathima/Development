@@ -4,7 +4,7 @@ const Schema=mongoose.Schema
 
 const listingSchema=new Schema({
     title:String,
-    descriptions:String,
+    description:String,
     image: {
     filename: {
         type: String,
@@ -20,6 +20,6 @@ const listingSchema=new Schema({
     country:String
 })
 
-const listing=mongoose.model("listing", listingSchema)
+const Listing=mongoose.model("Listing", listingSchema)
 
-module.exports=listing
+module.exports=Listing
