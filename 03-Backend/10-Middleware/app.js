@@ -6,10 +6,23 @@ const app=express()
 //     next()
 // })
 
-app.use((req,res,next)=>{
-    req.time=new Date(Date.now()).toString()
-    console.log(req.method,req.hostname,req.path,req.time)
-    next()
+// logger
+// app.use((req,res,next)=>{
+//     req.time=new Date(Date.now()).toString()
+//     console.log(req.method,req.hostname,req.path,req.time)
+//     next()
+// })
+app.use("/api",(req,res,next)=>{
+    let {token}=req.query
+    if(token==="giveaccess"){
+        next()
+    }
+    res.send("access denied")
+})
+
+
+app.get("/api",(req,res)=>{
+    res.send("data")
 })
 
 app.get("/",(req,res)=>{
