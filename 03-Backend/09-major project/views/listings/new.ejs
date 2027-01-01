@@ -1,26 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>wanderlust</title>
-</head>
-<body>
+<% layout("/layouts/boilerplate")%>
+<div class="row">
+    <div class="col-8 offset-2">
+        <br>
     <h2>create a new listing</h2>
+    <br>
     <form method="post" action="/listings">
-            <input name="listing[title]" placeholder="enter title" type="text">
-            <br><br>
-            <textarea name="listing[description]" placeholder="enter description"> </textarea> 
-            <br><br>
-            <input name="listing[image]" placeholder="enter url..."  type="text">
-            <br><br>
-            <input name="listing[price]" placeholder="enter price" type="number">
-            <br><br>
-            <input name="listing[coutry]" placeholder="enter coutry"  type="text">
-            <br><br>
-            <input name="listing[location]" placeholder="enter location"  type="text">
-            <br><br>
-            <button>add</button>
+        <div class="mb-3">
+             <label for="title" class="form-label">title</label>
+            <input name="listing[title]" placeholder="enter title" type="text" class="form-control">
+        </div>
+
+        <div class="mb-3">
+        <label for="image" class="form-label">image url</label>
+       <textarea name="listing[image]" placeholder="enter image" class="form-control"> </textarea> 
+        </div>
+
+        <div class="mb-3">
+        <label for="description" class="form-label">description</label>
+            <input name="listing[description]" placeholder="enter description..."  type="text" class="form-control">
+
+        </div>
+
+        <div class="row">
+
+        <div class="mb-3 col-md-4">
+         <label for="price" class="form-label">price</label>
+            <input name="listing[price]" placeholder="enter price" type="number" class="form-control">
+        </div>
+        
+        <div class="mb-3 col-md-8">
+          <label for="coutry" class="form-label">coutry</label>
+      <input name="listing[coutry]" placeholder="enter coutry" type="number" class="form-control">
+        </div>
+</div>
+            <div class="mb-3">
+          <label for="location" class="form-label">location</label>
+             <input name="listing[location]" placeholder="enter location"  type="text" class="form-control">
+            </div>>
+
+
+            <button class="btn btn-dark">add</button>
     </form>
-</body>
-</html>
+    </div>
+</div>

@@ -1,3 +1,4 @@
+
 const express=require("express")
 const app=express()
 const mongoose=require("mongoose")
@@ -6,6 +7,7 @@ const MONGO_URL='mongodb://127.0.0.1:27017/wanderlust';
 const path=require("path")
 const methodOverride=require("method-override")
 const ejsMate=require("ejs-mate")
+
 
 main().then(()=>{
     console.log("connected to database")
@@ -25,7 +27,7 @@ app.engine("ejs",ejsMate)
 app.use(express.static(path.join(__dirname,"/public")))
 
 app.get("/",(req,res)=>{
-    res.send("get request executed successfully")
+    res.send("hi, i am home root")
 })
 
 //index route

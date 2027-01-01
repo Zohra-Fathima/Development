@@ -1,14 +1,22 @@
 <% layout("/layouts/boilerplate") %>
-<body>
-    <h1>all listings</h1>
-    <!-- <form method="get" action="/listings/new">
-        <button>create new lisitings</button>
-    </form> -->
-    <ul>
+
+<h1 class="px-3 mt-3">All Listings</h1>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1rem;">
     <% for(let listing of alllistings){ %>
-        <li><a href="/listings/<%=listing._id%>"><%= listing.title %></a></li>
-    <%}%>
-</ul>
 
-</body>
+        <a href="/listings/<%= listing._id %>" class="listing-link" style="text-decoration: none;">
+            <div class="card h-100">
+                <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="mt-2 mb-0"><%= listing.title %></h5>
+                    <p class="card-text">
+                        &#8377;<%= listing.price.toLocaleString("en-IN") %> / night
+                    </p>
+                    <small>Last updated 3 mins ago</small>
+                </div>
+            </div>
+        </a>
 
+    <% } %>
+</div>
